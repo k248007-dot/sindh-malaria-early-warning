@@ -1,0 +1,27 @@
+check,nist_function,trustworthy_characteristic,value,rule,status,action_if_not_pass
+"Skill vs seasonal naive, h=1 (2022)",MEASURE 2.3,Valid and reliable,0.198,> 0,pass,Fall back to seasonal baseline; retrain
+"95% interval coverage, h=1 (2022)",MEASURE 2.3,Valid and reliable,0.959,>= 0.90,pass,Recalibrate conformal quantile on recent data
+"80% interval coverage, h=1 (2022)",MEASURE 2.3,Valid and reliable,0.75,>= 0.75,pass,Recalibrate conformal quantile on recent data
+Outbreak recall at alert threshold (2022),MEASURE 2.6,Safe,0.136,>= 0.50,fail,Lower threshold for epidemic season; human review of all high-risk districts
+Outbreak precision at alert threshold (2022),MEASURE 2.5,Valid and reliable,1.0,>= 0.50,pass,Review false alarms with district health officers
+Hybrid MAE vs simpler Poisson model (2022),MEASURE 2.9,Explainable and interpretable,1.083,ratio <= 1.0,warn,"Prefer the simpler, more interpretable model for counts"
+"Skill vs seasonal naive, h=1 (2024-25)",MEASURE 2.3,Valid and reliable,0.285,> 0,pass,Fall back to seasonal baseline; retrain
+"95% interval coverage, h=1 (2024-25)",MEASURE 2.3,Valid and reliable,0.969,>= 0.90,pass,Recalibrate conformal quantile on recent data
+"80% interval coverage, h=1 (2024-25)",MEASURE 2.3,Valid and reliable,0.694,>= 0.75,fail,Recalibrate conformal quantile on recent data
+Outbreak recall at alert threshold (2024-25),MEASURE 2.6,Safe,0.537,>= 0.50,pass,Lower threshold for epidemic season; human review of all high-risk districts
+Outbreak precision at alert threshold (2024-25),MEASURE 2.5,Valid and reliable,0.512,>= 0.50,pass,Review false alarms with district health officers
+Hybrid MAE vs simpler Poisson model (2024-25),MEASURE 2.9,Explainable and interpretable,1.395,ratio <= 1.0,warn,"Prefer the simpler, more interpretable model for counts"
+"Error disparity, incomplete vs complete reporting districts (2022)",MEASURE 2.11,"Fair, harmful bias managed",1.968,<= 1.5,warn,Flag forecasts for low-completeness districts as low confidence
+Error disparity across burden tertiles (2022),MEASURE 2.11,"Fair, harmful bias managed",1.611,<= 1.5,warn,Review districts with largest errors; add district-specific features
+"Drift (PSI) Log suspected cases, 2022",MEASURE 2.4 / MANAGE 4.1,Valid and reliable,0.177,"< 0.10 stable, 0.10-0.25 warn, > 0.25 fail",warn,Retrain with recent data; add flood / anomaly inputs
+"Drift (PSI) Log rainfall, 2022",MEASURE 2.4 / MANAGE 4.1,Valid and reliable,0.286,"< 0.10 stable, 0.10-0.25 warn, > 0.25 fail",fail,Retrain with recent data; add flood / anomaly inputs
+"Drift (PSI) Relative humidity, 2022",MEASURE 2.4 / MANAGE 4.1,Valid and reliable,0.418,"< 0.10 stable, 0.10-0.25 warn, > 0.25 fail",fail,Retrain with recent data; add flood / anomaly inputs
+"Drift (PSI) Min. temperature, 2022",MEASURE 2.4 / MANAGE 4.1,Valid and reliable,0.841,"< 0.10 stable, 0.10-0.25 warn, > 0.25 fail",fail,Retrain with recent data; add flood / anomaly inputs
+"Drift (PSI) Log suspected cases, Jul 2024-Mar 2025",MEASURE 2.4 / MANAGE 4.1,Valid and reliable,1.102,"< 0.10 stable, 0.10-0.25 warn, > 0.25 fail",fail,Retrain with recent data; add flood / anomaly inputs
+"Drift (PSI) Log rainfall, Jul 2024-Mar 2025",MEASURE 2.4 / MANAGE 4.1,Valid and reliable,0.159,"< 0.10 stable, 0.10-0.25 warn, > 0.25 fail",warn,Retrain with recent data; add flood / anomaly inputs
+"Drift (PSI) Relative humidity, Jul 2024-Mar 2025",MEASURE 2.4 / MANAGE 4.1,Valid and reliable,0.215,"< 0.10 stable, 0.10-0.25 warn, > 0.25 fail",warn,Retrain with recent data; add flood / anomaly inputs
+"Drift (PSI) Min. temperature, Jul 2024-Mar 2025",MEASURE 2.4 / MANAGE 4.1,Valid and reliable,0.273,"< 0.10 stable, 0.10-0.25 warn, > 0.25 fail",fail,Retrain with recent data; add flood / anomaly inputs
+"Data completeness, 2022",MAP 2.3,Valid and reliable,0.955,>= 0.90,pass,Request missing reports before issuing forecasts
+"Data completeness, Jul 2024-Mar 2025",MAP 2.3,Valid and reliable,0.944,>= 0.90,pass,Request missing reports before issuing forecasts
+Unusual case values (> 4 robust SD from district median),MAP 2.3,Valid and reliable,37.0,reviewed by data owner,warn,Most are real outbreaks; confirm Larkana Dec-2022 and May-2020 rainfall with data owners
+Personal data in training data,MEASURE 2.10,Privacy-enhanced,0.0,aggregated district-month counts only,pass,Keep patient-level data out of the pipeline

@@ -1,0 +1,27 @@
+District,completeness_2017_2021,completeness_2022,completeness_2024_25,flagged_values,shared_climate_series
+Badin,1.0,1.0,1.0,0,False
+Dadu,1.0,1.0,1.0,7,False
+Ghotki,1.0,1.0,1.0,0,False
+Hyderabad,0.983,1.0,0.556,1,False
+Jacobabad,1.0,1.0,1.0,1,False
+Jamshoro,1.0,1.0,1.0,5,False
+Kamber,1.0,1.0,1.0,1,False
+Karachi Central,0.683,0.583,1.0,1,True
+Karachi South,0.65,1.0,0.0,0,True
+Kashmore,0.783,0.417,1.0,0,False
+Khairpur,1.0,1.0,1.0,4,False
+Larkana,1.0,1.0,1.0,2,False
+Malir,0.967,0.833,1.0,1,True
+Matiari,1.0,1.0,1.0,4,False
+Mirpurkhas,1.0,1.0,1.0,1,False
+Naushero Feroze,0.967,1.0,1.0,0,False
+Sanghar,1.0,1.0,1.0,0,False
+Shaheed Benazirabad,0.967,1.0,1.0,0,False
+Shikarpur,0.983,1.0,1.0,0,False
+Sujawal,1.0,1.0,1.0,0,False
+Sukkur,0.983,1.0,1.0,4,False
+Tando Allahyar,0.983,1.0,1.0,3,False
+Tando Muhamad Khan,1.0,1.0,1.0,0,False
+Tharparkar,1.0,1.0,1.0,0,False
+Thatta,1.0,1.0,1.0,0,False
+Umerkot,1.0,1.0,1.0,2,False

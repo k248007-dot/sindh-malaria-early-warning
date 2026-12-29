@@ -1,0 +1,11 @@
+id,nist_function,trustworthy_characteristic,risk,likelihood,impact,evidence_from_this_project,mitigation,risk_score,rating
+R1,MAP 1.1 / GOVERN 1,Valid and reliable,Forecasts used beyond intended scope (e.g. individual diagnosis or resource cuts),M,H,Intended use limited to district-level planning; stated in model card,Model card; human sign-off on every alert,6,high
+R2,MEASURE 2.6,Safe,Missed outbreak (false negative) delays vector control,H,H,2022 recall 0.14; 16 of 23 outbreak episodes had no early alert,Seasonal threshold review; lower threshold in monsoon; human review of high-risk districts,9,high
+R3,MEASURE 2.5,Valid and reliable,False alarms waste scarce resources and erode trust,L,M,2022 precision 1.00,Track alert precision each season,2,low
+R4,MEASURE 2.4 / MANAGE 4.1,Valid and reliable,Distribution shift after extreme events (floods),H,H,"PSI of log cases 2022: 0.18, Jul 2024-Mar 2025: 1.10",Drift monitoring; retrain after each season; add flood-extent inputs,9,high
+R5,MEASURE 2.11,"Fair, harmful bias managed",Worse performance for districts with incomplete reporting or low burden,M,M,"log-MAE disparity: reporting 1.97, burden 1.61",Report per-district accuracy; flag low-confidence districts,4,medium
+R6,MAP 2.3,Valid and reliable,"Data-quality errors in source data (implausible values, missing 2023)",H,M,37 unusual values (2 judged implausible); 2023 excluded (only 3-8 of 26 districts reported),Data audit before each run; confirm with data owner,6,high
+R7,MEASURE 2.9,Explainable and interpretable,Opaque deep model not trusted or misread by health officers,M,M,Permutation importance and Bayesian-network probabilities reported; Poisson model as transparent alternative,Show drivers and uncertainty with every forecast,4,medium
+R8,MEASURE 2.10,Privacy-enhanced,Re-identification or misuse of health data,L,H,Only aggregated district-month counts used,Data-sharing agreement; no patient-level data in repository,3,medium
+R9,MEASURE 2.7,Secure and resilient,Tampering with input data or model files,L,M,Code and results version-controlled on GitHub,Checksums on input data; access control on repository,2,low
+R10,GOVERN 2.1,Accountable and transparent,Unclear accountability when an alert is wrong,M,H,Roles defined in model card,"Named owner for model, data and alert decisions; incident log",6,high

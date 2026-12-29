@@ -1,0 +1,61 @@
+{
+  "hybrid": {
+    "1": {
+      "tree": "Random forest",
+      "w_lstm": 0.8,
+      "alpha": 0.4,
+      "q80": 0.7215454150909189,
+      "q95": 1.60102765716948
+    },
+    "2": {
+      "tree": "Random forest",
+      "w_lstm": 0.9,
+      "alpha": 0.4,
+      "q80": 0.809034729479504,
+      "q95": 1.745746306483749
+    },
+    "3": {
+      "tree": "Random forest",
+      "w_lstm": 0.8,
+      "alpha": 0.2,
+      "q80": 0.8356727633105256,
+      "q95": 1.9038127402838958
+    }
+  },
+  "alert_thresholds": {
+    "Seasonal naive|h1": 0.44999999999999996,
+    "Gradient boosting|h1": 0.44999999999999996,
+    "LSTM|h1": 0.44999999999999996,
+    "Hybrid|h1": 0.44999999999999996,
+    "BN|h1": 0.15,
+    "Hybrid+BN|h1": 0.25,
+    "Seasonal naive|h2": 0.44999999999999996,
+    "Gradient boosting|h2": 0.44999999999999996,
+    "LSTM|h2": 0.44999999999999996,
+    "Hybrid|h2": 0.44999999999999996,
+    "BN|h2": 0.05,
+    "Hybrid+BN|h2": 0.2,
+    "Seasonal naive|h3": 0.44999999999999996,
+    "Gradient boosting|h3": 0.44999999999999996,
+    "LSTM|h3": 0.35,
+    "Hybrid|h3": 0.39999999999999997,
+    "BN|h3": 0.2,
+    "Hybrid+BN|h3": 0.3
+  },
+  "bn": {
+    "base_rate": 0.058,
+    "season=winter": 0.071,
+    "season=pre-monsoon": 0.053,
+    "season=monsoon": 0.058,
+    "season=post-monsoon": 0.058,
+    "prev=low": 0.026,
+    "prev=mid": 0.055,
+    "prev=high": 0.099,
+    "rain=<10mm": 0.054,
+    "rain=10-100mm": 0.064,
+    "rain=>100mm": 0.063,
+    "humidity=low": 0.071,
+    "humidity=mid": 0.053,
+    "humidity=high": 0.06
+  }
+}

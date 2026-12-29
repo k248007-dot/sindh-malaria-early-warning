@@ -1,0 +1,38 @@
+District,Year,Month,Suspected_Malaria,Malaria_Admissions
+Dadu,2021,2,1031.0,9.0
+Dadu,2021,4,852.0,13.0
+Dadu,2021,6,638.0,9.0
+Dadu,2021,7,708.0,8.0
+Dadu,2022,2,880.0,4.0
+Dadu,2022,5,951.0,7.0
+Dadu,2022,9,27910.0,603.0
+Hyderabad,2020,6,77.0,0.0
+Jacobabad,2020,5,411.0,1.0
+Jamshoro,2019,10,175.0,9.0
+Jamshoro,2022,9,10657.0,1521.0
+Jamshoro,2022,10,6626.0,3407.0
+Jamshoro,2024,7,7541.0,16.0
+Jamshoro,2024,8,8165.0,2057.0
+Kamber,2022,9,8726.0,1144.0
+Karachi Central,2024,7,7.0,0.0
+Khairpur,2020,7,37.0,10.0
+Khairpur,2022,9,1358.0,105.0
+Khairpur,2024,7,1506.0,0.0
+Khairpur,2024,9,2588.0,0.0
+Larkana,2018,9,14074.0,10.0
+Larkana,2022,12,38754.0,15.0
+Malir,2021,2,24.0,1.0
+Matiari,2022,9,3777.0,132.0
+Matiari,2022,10,4653.0,50.0
+Matiari,2024,9,3744.0,37.0
+Matiari,2024,10,4855.0,34.0
+Mirpurkhas,2021,10,56.0,9.0
+Sukkur,2020,4,40.0,0.0
+Sukkur,2020,5,46.0,1.0
+Sukkur,2020,6,40.0,0.0
+Sukkur,2022,4,40.0,0.0
+Tando Allahyar,2020,4,10.0,0.0
+Tando Allahyar,2020,5,20.0,0.0
+Tando Allahyar,2021,4,25.0,0.0
+Umerkot,2022,10,14767.0,331.0
+Umerkot,2024,8,17793.0,16.0

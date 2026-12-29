@@ -1,0 +1,16 @@
+variable,lag_months,spearman_r,p_value,n
+Rainfall (log),0,-0.1105,0.0,1795
+Rainfall (log),1,-0.0388,0.1062,1738
+Rainfall (log),2,-0.0689,0.0044,1707
+Rainfall (log),3,-0.1221,0.0,1683
+Rainfall (log),4,-0.0802,0.0011,1650
+Min. temperature,0,0.0172,0.4654,1795
+Min. temperature,1,0.0137,0.5683,1738
+Min. temperature,2,-0.0067,0.7806,1707
+Min. temperature,3,-0.0406,0.0961,1683
+Min. temperature,4,0.0555,0.0242,1650
+Relative humidity,0,0.0262,0.2674,1795
+Relative humidity,1,0.0609,0.0111,1738
+Relative humidity,2,-0.0147,0.5433,1707
+Relative humidity,3,-0.0488,0.0454,1683
+Relative humidity,4,-0.0826,0.0008,1650

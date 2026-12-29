@@ -1,0 +1,622 @@
+<style>
+.mw { font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.mw h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.mw h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xl) 0 var(--cds-gap-xs); }
+.mw h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.mw .lede { color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); max-width: 75ch; }
+.mw .note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.mw .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.mw .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.mw .kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.mw .kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; overflow-wrap: anywhere; }
+.mw .kpi-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.mw .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+.mw .chart { position: relative; width: 100%; min-height: 220px; }
+.mw .chart.tall { min-height: 320px; }
+.mw .chart svg { display: block; width: 100%; overflow: visible; }
+.mw .chart .axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.mw .chart .axis path, .mw .chart .axis line { stroke: var(--cds-chart-axis); }
+.mw .chart .grid line { stroke: var(--cds-chart-grid); }
+.mw .chart .grid path { display: none; }
+.mw .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; }
+.mw .controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; margin: 0 0 var(--cds-gap-sm); }
+.mw .controls label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); display: flex; gap: var(--cds-gap-xs); align-items: center; }
+.mw .tablewrap { overflow-x: auto; }
+.mw table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.mw th, .mw td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.mw th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.mw td.num, .mw th.num { text-align: right; }
+.mw .chip { display: inline-block; padding: 0 var(--cds-pad-sm); border-radius: 999px; border: 1px solid currentColor; font-size: var(--cds-font-size-caption); white-space: nowrap; }
+.mw .s-pass { color: var(--color-ok); } .mw .s-warn { color: var(--color-warn); } .mw .s-fail { color: var(--color-bad); }
+.mw .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+.mw .sw { display: inline-block; width: 12px; height: 3px; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+.mw .sw.band { height: 10px; opacity: .25; }
+.mw .rmf { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); }
+.mw .rmf p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.mw .banner { border-left: 3px solid var(--color-bad); }
+.mw details { margin-top: var(--cds-gap-xl); }
+.mw summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.mw details p { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 80ch; }
+@media print { .mw .controls { display: none; } }
+</style>
+
+<div class="mw">
+  <h1 id="title">Malaria early warning for Sindh, with AI governance</h1>
+  <p class="lede" id="lede">Suspected malaria rose <b data-draw="lede_change" data-source="change_2022">—</b>% from 2021 to 2022 after the floods. One month ahead, the hybrid model's error was <b data-draw="lede_skill" data-source="skill_pct">—</b>% below a seasonal naive forecast. In the flood year it caught only <b data-draw="lede_recall" data-source="recall_pct">—</b>% of outbreak months, so the governance gate sends every alert to human review. Re-tuned on the latest two years, it caught <b data-draw="lede_recall24" data-source="recall24_pct">—</b>% in Jul 2024–Mar 2025.</p>
+
+  <div class="kpis" id="kpis">
+    <div class="card" id="kpi-cases" data-embeddable>
+      <div class="kpi-label">Suspected cases, 2022 (26 districts)</div>
+      <div class="kpi-value dash-skeleton" data-draw="kpi_cases" data-source="years" data-field="suspected" data-where="year=2022"></div>
+      <div class="kpi-sub"><span data-draw="kpi_change" data-source="change_2022" class="dash-skeleton"></span>% vs 2021</div>
+    </div>
+    <div class="card" id="kpi-skill" data-embeddable>
+      <div class="kpi-label">Forecast error reduction vs seasonal naive</div>
+      <div class="kpi-value"><span class="dash-skeleton" data-draw="kpi_skill" data-source="skill_pct"></span>%</div>
+      <div class="kpi-sub">Hybrid model, 1 month ahead, 2022</div>
+    </div>
+    <div class="card" id="kpi-cov" data-embeddable>
+      <div class="kpi-label">95% interval coverage</div>
+      <div class="kpi-value"><span class="dash-skeleton" data-draw="kpi_cov" data-source="cov_pct"></span>%</div>
+      <div class="kpi-sub">Share of 2022 months inside the interval (target 95%)</div>
+    </div>
+    <div class="card" id="kpi-auprc" data-embeddable>
+      <div class="kpi-label">Outbreak detection (AUPRC)</div>
+      <div class="kpi-value dash-skeleton" data-draw="kpi_auprc" data-source="outbreak" data-field="AUPRC" data-where="test_period=2022&amp;horizon=1&amp;model=Hybrid%2BBN"></div>
+      <div class="kpi-sub">Hybrid + Bayesian network, 2022 (outbreak prevalence 0.23)</div>
+    </div>
+    <div class="card banner" id="kpi-gov" data-embeddable>
+      <div class="kpi-label">Governance gate (NIST AI RMF)</div>
+      <div class="kpi-value dash-skeleton" data-draw="kpi_release" data-source="gov_release"></div>
+      <div class="kpi-sub"><span data-draw="kpi_pass" data-source="gov_counts" data-field="n" data-where="status=pass">—</span> pass · <span data-draw="kpi_warn" data-source="gov_counts" data-field="n" data-where="status=warn">—</span> warn · <span data-draw="kpi_fail" data-source="gov_counts" data-field="n" data-where="status=fail">—</span> fail</div>
+    </div>
+  </div>
+
+  <h2 id="trend">Cases rose with the 2022 floods and stayed high in 2024–25</h2>
+  <div class="card" id="trend-card" data-embeddable>
+    <h3>Mean suspected cases per reporting district-month</h3>
+    <div class="chart" data-draw="cases_chart" data-source="province" role="img" aria-label="Line chart of mean monthly suspected malaria cases per district, 2017 to 2025"></div>
+    <h3 style="margin-top: var(--cds-gap-md)">Mean monthly rainfall (mm)</h3>
+    <div class="chart" style="min-height:140px" data-draw="rain_chart" data-source="province" role="img" aria-label="Bar chart of mean monthly rainfall"></div>
+    <p class="note">The axis jumps from Dec 2022 to Jul 2024 (marked //): 2023 is excluded (only 3–8 of 26 districts reported) and there are no reports for Jan–Jun 2024.</p>
+  </div>
+
+  <h2 id="forecasts">Forecasts by district</h2>
+  <div class="card" id="forecast-card" data-embeddable>
+    <div class="controls">
+      <label>District <select class="dash-select" data-draw="district_select" data-source="forecasts" aria-label="District"></select></label>
+      <label>Test period
+        <select class="dash-select" id="period-select" aria-label="Test period">
+          <option value="2022">2022 (flood year)</option>
+          <option value="Jul 2024-Mar 2025">Jul 2024–Mar 2025 (external test)</option>
+          <option value="Forecast Apr-Jun 2025">Forecast Apr–Jun 2025</option>
+        </select></label>
+      <label>Horizon
+        <select class="dash-select" id="horizon-select" aria-label="Forecast horizon">
+          <option value="1">1 month ahead</option>
+          <option value="2">2 months ahead</option>
+          <option value="3">3 months ahead</option>
+        </select></label>
+    </div>
+    <div class="legend"><span><span class="sw" style="background: var(--color-fg)"></span>Observed</span><span><span class="sw" data-draw="sw0"></span>Hybrid forecast</span><span><span class="sw band" data-draw="sw1"></span>95% interval</span><span><span class="sw" style="background: var(--color-bad); height:8px; width:8px; border-radius:50%"></span>Outbreak alert issued</span></div>
+    <div class="chart tall" data-draw="forecast_chart" data-source="forecasts district_monthly" role="img" aria-label="Observed and forecast suspected malaria cases for the selected district"></div>
+    <p class="note">Alerts use the outbreak probability from the hybrid model and Bayesian network. Settings (blend weights, interval width, alert threshold) are tuned on the two periods before each test: 2020–21 for 2022, 2021–22 for 2024–25, and 2022 plus 2024–25 for the 2025 forecast. Models are trained on 2017–2022 only; 2023 is excluded because only 3–8 districts reported. The Apr–Jun 2025 forecast is issued from March 2025, the last month in the data; the horizon setting does not apply to it.</p>
+  </div>
+
+  <h2 id="riskmap">Outbreak risk map of Sindh</h2>
+  <div class="card" id="map-card" data-embeddable>
+    <div class="controls">
+      <label>Month <select class="dash-select" data-draw="month_select" data-source="forecasts" aria-label="Month"></select></label>
+    </div>
+    <div class="legend" data-draw="map_legend"></div>
+    <div class="chart tall" data-draw="tile_map" data-source="forecasts tiles district_monthly" role="img" aria-label="Tile map of Sindh districts coloured by forecast outbreak probability"></div>
+    <p class="note">Tile map: one square per district, placed roughly by location (north at top, not to scale). Colour is the forecast outbreak probability; a dark outline marks an alert; a dot marks a month that turned out to be an outbreak. Test months use 1-month-ahead forecasts. Hyderabad (last report Nov 2024) and Karachi South (last report Dec 2022) have no recent reports, so they get no 2025 forecast.</p>
+  </div>
+
+  <div class="card" id="future-card" data-embeddable style="margin-top: var(--cds-gap-md)">
+    <h3>Forecast for April–June 2025 (issued from March 2025)</h3>
+    <div class="tablewrap">
+      <table data-source="forecasts" data-row-key="district,target_month">
+        <thead><tr><th data-field="district">District</th><th data-field="target_month">Month</th><th class="num" data-field="forecast">Forecast cases</th><th class="num" data-field="lo95">95% low</th><th class="num" data-field="hi95">95% high</th><th class="num" data-field="p_outbreak">Outbreak probability</th><th data-field="alert">Alert</th></tr></thead>
+        <tbody data-draw="future_table"></tbody>
+      </table>
+    </div>
+    <p class="note">Sorted by outbreak probability. Retrained on all observed months and tuned on 2022 and 2024–25, when 23–41% of district-months were outbreaks, so alerts are frequent. These months are pre-monsoon: an alert means cases above the 2017–2022 norm for that month, not a large absolute number. They can be checked once Apr–Jun 2025 reports are available.</p>
+  </div>
+
+  <h2 id="accuracy">Model accuracy for the selected period and horizon</h2>
+  <div class="grid2">
+    <div class="card" id="count-card" data-embeddable>
+      <h3>Case-count error</h3>
+      <div class="tablewrap">
+        <table data-source="count_view" data-row-key="model">
+          <thead><tr><th data-field="model">Model</th><th class="num" data-field="MAE">MAE (cases)</th><th class="num" data-field="MAE_log">log-MAE</th><th class="num" data-field="skill">vs naive</th></tr></thead>
+          <tbody data-draw="count_table"></tbody>
+        </table>
+      </div>
+      <p class="note">MAE is the mean absolute error in cases; log-MAE weights districts equally. "vs naive" is the error reduction against the seasonal naive forecast.</p>
+    </div>
+    <div class="card" id="outbreak-card" data-embeddable>
+      <h3>Outbreak detection</h3>
+      <div class="tablewrap">
+        <table data-source="outbreak_view" data-row-key="model">
+          <thead><tr><th data-field="model">Model</th><th class="num" data-field="AUPRC">AUPRC</th><th class="num" data-field="precision">Precision</th><th class="num" data-field="recall">Recall</th><th class="num" data-field="Brier">Brier</th></tr></thead>
+          <tbody data-draw="outbreak_table"></tbody>
+        </table>
+      </div>
+      <p class="note">AUPRC: area under the precision–recall curve (higher is better). Brier: mean squared error of the probability (lower is better).</p>
+    </div>
+  </div>
+
+  <h2 id="leadtime">Early warning in the 2022 flood season</h2>
+  <div class="card" id="lead-card" data-embeddable>
+    <p class="lede" style="margin-bottom: var(--cds-gap-sm)">A correct alert came before the outbreak began in <b data-draw="lead_n" data-source="lead_summary" data-field="alerted">—</b> of <b data-draw="lead_total" data-source="lead_summary" data-field="episodes">—</b> district outbreaks.</p>
+    <div class="tablewrap">
+      <table data-source="lead" data-row-key="District">
+        <thead><tr><th data-field="District">District</th><th data-field="onset">Onset</th><th data-field="peak">Peak</th><th class="num" data-field="peak_cases">Peak cases</th><th data-field="first_correct_alert_issued">First alert</th><th class="num" data-field="lead_months_before_peak">Months before peak</th></tr></thead>
+        <tbody data-draw="lead_table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 id="drivers">What drives the forecasts</h2>
+  <div class="grid2">
+    <div class="card" id="irr-card" data-embeddable>
+      <h3>Climate associations (Poisson model, 2017–2022)</h3>
+      <div class="chart" data-draw="irr_chart" data-source="irr" role="img" aria-label="Incidence rate ratios with 95 percent confidence intervals for climate variables"></div>
+      <p class="note">Incidence rate ratio with 95% CI, adjusted for district, calendar month and trend. Values right of 1 mean more cases.</p>
+    </div>
+    <div class="card" id="imp-card" data-embeddable>
+      <h3>Feature importance (gradient boosting, 1 month ahead)</h3>
+      <div class="chart" data-draw="imp_chart" data-source="importance" role="img" aria-label="Bar chart of permutation importance of the top features"></div>
+      <p class="note">Increase in log-scale error when the feature is shuffled. Recent cases and the district's seasonal pattern dominate.</p>
+    </div>
+  </div>
+
+  <h2 id="governance">AI governance: NIST AI Risk Management Framework</h2>
+  <div class="rmf" id="rmf">
+    <div class="card"><h3>Govern</h3><p>Intended use is district-level planning only. Named model, data and decision owners. A health officer signs off every alert. Model card and version control.</p></div>
+    <div class="card"><h3>Map</h3><p>Ten risks logged with likelihood, impact, evidence and mitigation, <b data-draw="high_risks" data-source="risk_high">—</b> of them rated high.</p></div>
+    <div class="card"><h3>Measure</h3><p>Automated checks on validity, safety, fairness across districts, drift, privacy and data completeness after every run.</p></div>
+    <div class="card"><h3>Manage</h3><p>A failed critical check blocks automatic release. Retrain when drift (PSI) exceeds 0.25 or coverage drops below 0.90.</p></div>
+  </div>
+
+  <div class="card" id="checks-card" data-embeddable style="margin-top: var(--cds-gap-md)">
+    <div class="controls">
+      <h3 style="margin:0">Monitoring checks</h3>
+      <label>Show <select class="dash-select" id="status-select" aria-label="Filter checks by status">
+        <option value="">All checks</option><option value="fail">Fail</option><option value="warn">Warn</option><option value="pass">Pass</option>
+      </select></label>
+    </div>
+    <div class="tablewrap">
+      <table data-source="checks" data-row-key="check">
+        <thead><tr><th data-field="check">Check</th><th data-field="nist_function">AI RMF</th><th data-field="trustworthy_characteristic">Characteristic</th><th class="num" data-field="value">Value</th><th data-field="rule">Rule</th><th data-field="status">Status</th><th data-field="action_if_not_pass">Action if not pass</th></tr></thead>
+        <tbody data-draw="checks_table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top: var(--cds-gap-md)">
+    <div class="card" id="drift-card" data-embeddable>
+      <h3>Data drift (population stability index)</h3>
+      <div class="chart" data-draw="drift_chart" data-source="drift" role="img" aria-label="Bar chart of population stability index by feature and period"></div>
+      <p class="note">Compared with the same calendar months in 2017–2021. Lines mark 0.10 (watch) and 0.25 (retrain).</p>
+    </div>
+    <div class="card" id="bias-card" data-embeddable>
+      <h3>Error by district group, 2022 (fairness)</h3>
+      <div class="chart" data-draw="group_chart" data-source="groups" role="img" aria-label="Bar chart of log-scale error by district group"></div>
+      <p class="note">log-MAE of the hybrid model, 1 month ahead. Districts with incomplete reporting and Karachi have about twice the error.</p>
+    </div>
+  </div>
+
+  <div class="card" id="risk-card" data-embeddable style="margin-top: var(--cds-gap-md)">
+    <h3>Risk register</h3>
+    <div class="tablewrap">
+      <table data-source="risks" data-row-key="id">
+        <thead><tr><th data-field="id">ID</th><th data-field="risk">Risk</th><th data-field="nist_function">AI RMF</th><th data-field="rating">Rating</th><th data-field="evidence_from_this_project">Evidence</th><th data-field="mitigation">Mitigation</th></tr></thead>
+        <tbody data-draw="risk_table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <details id="about">
+    <summary>About the data and methods</summary>
+    <p>Data: monthly suspected malaria cases, admissions and deaths for 26 districts of Sindh, January 2017 to March 2025 (80.9% of district-months observed; 2023 mostly missing), linked to NASA POWER climate data. Models: persistence, seasonal naive, district–month climatology, Poisson regression, random forest, gradient boosting, an LSTM (5-seed ensemble) and a discrete Bayesian network. The hybrid combines the LSTM with the random forest; its outbreak probability is blended with the Bayesian network. Each test period is tuned on the two most recent out-of-sample periods before it (2020–21 for the 2022 test, 2021–22 for the Jul 2024–Mar 2025 test, 2022 and 2024–25 for the Apr–Jun 2025 forecast): blend weights, split-conformal interval widths and alert thresholds. An initial version tuned everything on 2020–21; its results are kept in the project repository. All tests use rolling-origin validation: models are trained only on years before the test period.</p>
+    <p>Outbreak month: cases above the district and calendar-month mean plus two standard deviations of log cases in training years. Governance follows the NIST AI RMF 1.0 (Govern, Map, Measure, Manage) and the WHO guidance on ethics and governance of AI for health.</p>
+  </details>
+</div>
+
+<script>
+// ---------- shared helpers
+window.MW = (() => {
+  const num = (v) => (v === null || v === undefined || v === '' ? NaN : +v);
+  const parse = d3.utcParse('%Y-%m-%d');
+  const fmtInt = d3.format(',.0f');
+  const fmt = (v, p = 2) => (Number.isFinite(v) ? d3.format(`.${p}f`)(v) : '—');
+  function tip(el) {
+    let t = el.querySelector(':scope > .tip');
+    if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t); }
+    return {
+      show(ev, lines) {
+        t.replaceChildren(...lines.map((s, i) => { const d = document.createElement('div'); d.textContent = s; if (i === 0) d.style.fontWeight = '600'; return d; }));
+        t.hidden = false;
+        const r = el.getBoundingClientRect();
+        let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+        if (x + t.offsetWidth > r.width) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 12);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  }
+  function status(el, ids) {
+    const s = ids.map((id) => dash.data(id).status);
+    if (s.includes('error')) { el.replaceChildren(); const p = document.createElement('p'); p.className = 'note'; p.textContent = 'This part could not load.'; el.appendChild(p); return false; }
+    if (s.some((x) => x !== 'ok')) { el.textContent = '—'; return false; }
+    el.classList.remove('dash-skeleton');
+    return true;
+  }
+  function chip(td, s) { const c = document.createElement('span'); c.className = 'chip s-' + s; c.textContent = s; td.appendChild(c); }
+  function cell(tr, v, cls) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; tr.appendChild(td); return td; }
+  function axisText(sel) { sel.selectAll('text').attr('fill', null).style('font-size', null).style('font-family', null); }
+  const P = () => { const p = dash.params(); return { district: p.district || 'Dadu', period: p.period || '2022', horizon: +(p.horizon || 1) }; };
+  return { num, parse, fmtInt, fmt, tip, status, chip, cell, axisText, P };
+})();
+
+// ---------- calculations (visible in Sources)
+dash.calc('change_2022', {
+  inputs: ['years'], title: 'Change in suspected cases, 2021 to 2022', description: 'Percent change in total suspected cases from 2021 to 2022.',
+  fn: (years) => { const g = (y) => +years.find((r) => +r.year === y).suspected; return Math.round(((g(2022) - g(2021)) / g(2021)) * 1000) / 10; },
+});
+dash.calc('skill_pct', {
+  inputs: ['count'], title: 'Error reduction vs seasonal naive (%)', description: 'Hybrid model, 1 month ahead, 2022 test year.',
+  fn: (count) => Math.round(+count.find((r) => r.test_period === '2022' && +r.horizon === 1 && r.model === 'Hybrid').skill_vs_seasonal_naive * 1000) / 10,
+});
+dash.calc('cov_pct', {
+  inputs: ['count'], title: '95% interval coverage (%)', description: 'Share of 2022 months inside the hybrid 95% conformal interval, 1 month ahead.',
+  fn: (count) => Math.round(+count.find((r) => r.test_period === '2022' && +r.horizon === 1 && r.model === 'Hybrid').cov95 * 1000) / 10,
+});
+dash.calc('recall_pct', {
+  inputs: ['outbreak'], title: 'Outbreak recall, 2022 (%)', description: 'Share of 2022 outbreak months alerted by Hybrid + BN, 1 month ahead.',
+  fn: (outbreak) => Math.round(+outbreak.find((r) => r.test_period === '2022' && +r.horizon === 1 && r.model === 'Hybrid+BN').recall * 1000) / 10,
+});
+dash.calc('recall24_pct', {
+  inputs: ['outbreak'], title: 'Outbreak recall, Jul 2024-Mar 2025 (%)', description: 'Share of 2024-25 outbreak months alerted by Hybrid + BN, 1 month ahead, tuned on 2021-22.',
+  fn: (outbreak) => Math.round(+outbreak.find((r) => r.test_period === 'Jul 2024-Mar 2025' && +r.horizon === 1 && r.model === 'Hybrid+BN').recall * 1000) / 10,
+});
+dash.calc('gov_counts', {
+  inputs: ['checks'], title: 'Governance checks by status', description: 'Number of monitoring checks that pass, warn or fail.',
+  fn: (checks) => ['pass', 'warn', 'fail'].map((s) => ({ status: s, n: checks.filter((c) => c.status === s).length })),
+});
+dash.calc('gov_release', {
+  inputs: ['checks'], title: 'Alert release decision', description: 'Human review is required when any critical check (interval coverage, outbreak recall or data completeness for a test period) fails.',
+  fn: (checks) => checks.some((c) => /coverage, h=1|recall|completeness, 2022|completeness, Jul/.test(c.check) && c.status === 'fail') ? 'Human review required' : 'Release with sign-off',
+});
+dash.calc('risk_high', {
+  inputs: ['risks'], title: 'High-rated risks', description: 'Number of risks rated high in the risk register.',
+  fn: (risks) => risks.filter((r) => r.rating === 'high').length,
+});
+dash.calc('lead_summary', {
+  inputs: ['lead'], title: 'Outbreaks alerted before onset, 2022', description: 'District outbreak episodes in 2022 with a correct alert issued before onset.',
+  fn: (lead) => [{ episodes: lead.length, alerted: lead.filter((r) => r.alert_before_onset === 'True').length }],
+});
+dash.calc('count_view', {
+  inputs: ['count'], title: 'Count error for the chosen period and horizon', description: 'Rows of the model metrics for the period and horizon picked on the page.',
+  fn: (count) => { const p = dash.params(); const per = p.period || '2022', h = +(p.horizon || 1);
+    return count.filter((r) => r.test_period === per && +r.horizon === h).map((r) => ({ model: r.model, MAE: +r.MAE, MAE_log: +r.MAE_log, skill: +r.skill_vs_seasonal_naive })); },
+});
+dash.calc('outbreak_view', {
+  inputs: ['outbreak'], title: 'Outbreak detection for the chosen period and horizon', description: 'Rows of the outbreak metrics for the period and horizon picked on the page.',
+  fn: (outbreak) => { const p = dash.params(); const per = p.period || '2022', h = +(p.horizon || 1);
+    return outbreak.filter((r) => r.test_period === per && +r.horizon === h).map((r) => ({ model: r.model, AUPRC: +r.AUPRC, precision: +r.precision, recall: +r.recall, Brier: +r.Brier })); },
+});
+</script>
+
+<script>
+// ---------- KPIs and sentences
+(() => {
+  const val = (el, id, f) => { const d = dash.data(id); if (!MW.status(el, [id])) return; el.textContent = f(d.data); };
+  dash.draw('lede_change', (el) => val(el, 'change_2022', (v) => MW.fmt(v, 1)));
+  dash.draw('lede_skill', (el) => val(el, 'skill_pct', (v) => MW.fmt(v, 1)));
+  dash.draw('lede_recall', (el) => val(el, 'recall_pct', (v) => MW.fmt(v, 1)));
+  dash.draw('lede_recall24', (el) => val(el, 'recall24_pct', (v) => MW.fmt(v, 1)));
+  dash.draw('kpi_cases', (el) => val(el, 'years', (rows) => MW.fmtInt(+rows.find((r) => +r.year === 2022).suspected)));
+  dash.draw('kpi_change', (el) => val(el, 'change_2022', (v) => (v > 0 ? '+' : '') + MW.fmt(v, 1)));
+  dash.draw('kpi_skill', (el) => val(el, 'skill_pct', (v) => MW.fmt(v, 1)));
+  dash.draw('kpi_cov', (el) => val(el, 'cov_pct', (v) => MW.fmt(v, 1)));
+  dash.draw('kpi_auprc', (el) => val(el, 'outbreak', (rows) => MW.fmt(+rows.find((r) => r.test_period === '2022' && +r.horizon === 1 && r.model === 'Hybrid+BN').AUPRC, 3)));
+  dash.draw('kpi_release', (el) => val(el, 'gov_release', (v) => v));
+  for (const s of ['pass', 'warn', 'fail']) dash.draw('kpi_' + s, (el) => val(el, 'gov_counts', (rows) => String(rows.find((r) => r.status === s).n)));
+  dash.draw('high_risks', (el) => val(el, 'risk_high', (v) => String(v)));
+  dash.draw('lead_n', (el) => val(el, 'lead_summary', (rows) => String(rows[0].alerted)));
+  dash.draw('lead_total', (el) => val(el, 'lead_summary', (rows) => String(rows[0].episodes)));
+  dash.draw('sw0', (el) => { el.style.background = dash.colors[0]; });
+  dash.draw('sw1', (el) => { el.style.background = dash.colors[0]; });
+})();
+</script>
+
+<script>
+// ---------- province time series
+(() => {
+  const M = { t: 8, r: 12, b: 24, l: 48 };
+  // Months with data sit on one axis; the unreported stretch (Jan 2023 - Jun 2024) becomes a narrow marked break.
+  const BREAK_START = Date.UTC(2023, 0, 1), BREAK_END = Date.UTC(2024, 6, 1);
+  const idx = (d) => { const m = (d.getUTCFullYear() - 2017) * 12 + d.getUTCMonth(); return d.getTime() >= BREAK_END ? m - 18 + 1.5 : m; };
+  function series(el, field, kind) {
+    if (!MW.status(el, ['province'])) return;
+    const rows = dash.data('province').data.map((r) => ({ date: MW.parse(r.date), v: MW.num(r[field]), n: +r.districts_reporting }))
+      .filter((d) => d.date.getTime() < BREAK_START || d.date.getTime() >= BREAK_END);
+    const W = el.clientWidth, H = kind === 'bar' ? 140 : 220;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const last = d3.max(rows, (d) => idx(d.date));
+    const x = d3.scaleLinear().domain([-0.5, last + 0.5]).range([M.l, W - M.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (d) => d.v) * 1.05]).nice().range([H - M.b, M.t]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - M.l - M.r)).tickFormat(''));
+    const ticks = [2017, 2018, 2019, 2020, 2021, 2022].map((yr) => ({ i: (yr - 2017) * 12, t: String(yr) })).concat([{ i: idx(new Date(BREAK_END)), t: W < 500 ? 'Jul 24' : 'Jul 2024' }]);
+    const ax = svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - M.b})`)
+      .call(d3.axisBottom(x).tickValues(ticks.map((t) => t.i)).tickFormat((v) => ticks.find((t) => t.i === v).t).tickSizeOuter(0)).call(MW.axisText);
+    if (W < 420) ax.selectAll('.tick').filter((v) => v % 24 !== 0 && v < 72).remove();
+    ax.selectAll('.tick').filter((v) => v > 72).select('text').attr('text-anchor', 'start').attr('dx', '-0.4em');
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(4, '~s')).call(MW.axisText);
+    // break marker
+    const bx = x(71.5 + 0.75);
+    svg.append('rect').attr('x', x(71.6)).attr('width', x(73.4) - x(71.6)).attr('y', M.t).attr('height', H - M.b - M.t).style('fill', 'var(--color-panel)');
+    for (const dx of [-3, 3]) svg.append('line').attr('x1', bx + dx - 3).attr('x2', bx + dx + 3).attr('y1', H - M.b + 5).attr('y2', H - M.b - 5).style('stroke', 'var(--cds-text-secondary)').attr('stroke-width', 1.5);
+    if (kind === 'bar') {
+      const bw = Math.max(1, (W - M.l - M.r) / (last + 1) - 1);
+      svg.append('g').selectAll('rect.b').data(rows).join('rect').attr('class', 'b').attr('x', (d) => x(idx(d.date)) - bw / 2).attr('width', bw)
+        .attr('y', (d) => y(d.v)).attr('height', (d) => y(0) - y(d.v)).style('fill', dash.colors[1]);
+    } else {
+      const segs = [rows.filter((d) => d.date.getTime() < BREAK_START), rows.filter((d) => d.date.getTime() >= BREAK_END)];
+      svg.append('g').selectAll('path').data(segs).join('path').attr('d', d3.line().x((d) => x(idx(d.date))).y((d) => y(d.v)))
+        .attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2);
+    }
+    const tp = MW.tip(el);
+    const fmtM = d3.utcFormat('%b %Y');
+    svg.append('rect').attr('x', M.l).attr('y', 0).attr('width', W - M.l - M.r).attr('height', H - M.b).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const i = x.invert(d3.pointer(ev)[0]);
+        if (i > 71.6 && i < 73.4) { tp.show(ev, ['Jan 2023 – Jun 2024', 'Not analysed: 2023 excluded (3–8 districts reported); no reports Jan–Jun 2024']); return; }
+        const d = rows[d3.minIndex(rows, (r) => Math.abs(idx(r.date) - i))];
+        tp.show(ev, [fmtM(d.date), kind === 'bar' ? `Rainfall ${MW.fmt(d.v, 1)} mm` : `${MW.fmtInt(d.v)} cases per district`, `${d.n} districts reporting`]);
+      }).on('mouseleave', () => tp.hide());
+  }
+  dash.draw('cases_chart', (el) => series(el, 'mean_cases', 'line'));
+  dash.draw('rain_chart', (el) => series(el, 'mean_rain_mm', 'bar'));
+})();
+</script>
+
+<script>
+// ---------- forecast controls and chart
+(() => {
+  document.querySelectorAll('#period-select').forEach((s) => { s.value = MW.P().period; s.addEventListener('change', () => dash.setParams({ period: s.value })); });
+  document.querySelectorAll('#horizon-select').forEach((s) => { s.value = String(MW.P().horizon); s.addEventListener('change', () => dash.setParams({ horizon: +s.value })); });
+  dash.draw('district_select', (sel) => {
+    const f = dash.data('forecasts');
+    const ds = f.status === 'ok' ? [...new Set(f.data.map((r) => r.district))].sort() : [];
+    sel.replaceChildren(...ds.map((d) => new Option(d, d)));
+    sel.value = MW.P().district;
+    sel.onchange = () => dash.setParams({ district: sel.value });
+  });
+  dash.draw('forecast_chart', (el) => {
+    if (!MW.status(el, ['forecasts', 'district_monthly'])) return;
+    const { district, period, horizon } = MW.P();
+    const fut = period.startsWith('Forecast');
+    const F = dash.data('forecasts').data.filter((r) => r.district === district && r.test_period === period && (fut || +r.horizon === horizon))
+      .map((r) => ({ date: MW.parse(r.target_month), obs: MW.num(r.observed), f: +r.forecast, lo: +r.lo95, hi: +r.hi95, p: +r.p_outbreak, alert: r.alert === '1', ob: r.outbreak === '1' }))
+      .sort((a, b) => a.date - b.date);
+    el.replaceChildren();
+    if (!F.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'No forecasts for this district in this period (no reports before the period started).'; el.appendChild(p); return; }
+    const start = period === '2022' ? d3.utcMonth.offset(F[0].date, -12) : new Date(Date.UTC(2024, 6, 1)), end = F[F.length - 1].date;
+    const O = dash.data('district_monthly').data.filter((r) => r.district === district).map((r) => ({ date: MW.parse(r.date), v: +r.suspected }))
+      .filter((d) => d.date >= start && d.date <= end).sort((a, b) => a.date - b.date);
+    const W = el.clientWidth, H = 320, M = { t: 10, r: 14, b: 26, l: 52 };
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const x = d3.scaleUtc().domain([start, end]).range([M.l, W - M.r]);
+    const y = d3.scaleLinear().domain([0, d3.max([...O.map((d) => d.v), ...F.map((d) => d.hi)]) * 1.05]).nice().range([H - M.b, M.t]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - M.l - M.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - M.b})`).call(d3.axisBottom(x).ticks(W < 500 ? 4 : 8).tickFormat(d3.utcFormat('%b %y')).tickSizeOuter(0)).call(MW.axisText);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(5, '~s')).call(MW.axisText);
+    svg.append('path').datum(F).attr('d', d3.area().x((d) => x(d.date)).y0((d) => y(d.lo)).y1((d) => y(d.hi))).style('fill', dash.colors[0]).attr('opacity', 0.18);
+    // observed, broken at gaps
+    const segs = []; let cur = [];
+    O.forEach((d, i) => { if (i && (d.date - O[i - 1].date) > 40 * 864e5) { segs.push(cur); cur = []; } cur.push(d); }); segs.push(cur);
+    svg.append('g').selectAll('path').data(segs).join('path').attr('d', d3.line().x((d) => x(d.date)).y((d) => y(d.v))).attr('fill', 'none').style('stroke', 'var(--color-fg)').attr('stroke-width', 1.5);
+    svg.append('path').datum(F).attr('d', d3.line().x((d) => x(d.date)).y((d) => y(d.f))).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2);
+    svg.append('g').selectAll('circle').data(F.filter((d) => d.alert && Number.isFinite(d.obs))).join('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.obs)).attr('r', 5)
+      .style('fill', 'var(--color-bad)').style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    const tp = MW.tip(el); const fm = d3.utcFormat('%b %Y');
+    svg.append('rect').attr('x', M.l).attr('y', 0).attr('width', W - M.l - M.r).attr('height', H - M.b).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const t = x.invert(d3.pointer(ev)[0]);
+        const f = F[d3.minIndex(F, (d) => Math.abs(d.date - t))];
+        const o = O.length ? O[d3.minIndex(O, (d) => Math.abs(d.date - t))] : null;
+        if (f && Math.abs(f.date - t) < 20 * 864e5) tp.show(ev, [fm(f.date), `Observed ${Number.isFinite(f.obs) ? MW.fmtInt(f.obs) : 'not yet reported'}`, `Forecast ${MW.fmtInt(f.f)} (95%: ${MW.fmtInt(f.lo)}–${MW.fmtInt(f.hi)})`, `Outbreak probability ${MW.fmt(f.p, 2)}${f.alert ? ' · alert' : ''}${f.ob ? ' · outbreak month' : ''}`]);
+        else if (o) tp.show(ev, [fm(o.date), `Observed ${MW.fmtInt(o.v)}`]);
+      }).on('mouseleave', () => tp.hide());
+  });
+})();
+</script>
+
+<script>
+// ---------- tables
+(() => {
+  dash.draw('count_table', (tb) => {
+    tb.replaceChildren(); if (!MW.status(tb, ['count_view'])) return;
+    const rows = [...dash.data('count_view').data].sort((a, b) => a.MAE - b.MAE);
+    if (!rows.length) { const tr = document.createElement('tr'); MW.cell(tr, 'No accuracy yet: the forecast months have no reports. Pick 2022 or Jul 2024–Mar 2025.'); tr.firstChild.colSpan = 4; tb.appendChild(tr); return; }
+    for (const r of rows) { const tr = document.createElement('tr'); tr.dataset.key = r.model;
+      MW.cell(tr, r.model); MW.cell(tr, MW.fmtInt(r.MAE), 'num'); MW.cell(tr, MW.fmt(r.MAE_log, 3), 'num'); MW.cell(tr, d3.format('+.1%')(r.skill), 'num'); tb.appendChild(tr); }
+  });
+  dash.draw('outbreak_table', (tb) => {
+    tb.replaceChildren(); if (!MW.status(tb, ['outbreak_view'])) return;
+    const rows = [...dash.data('outbreak_view').data].sort((a, b) => b.AUPRC - a.AUPRC);
+    if (!rows.length) { const tr = document.createElement('tr'); MW.cell(tr, 'No accuracy yet for the forecast months.'); tr.firstChild.colSpan = 5; tb.appendChild(tr); return; }
+    for (const r of rows) { const tr = document.createElement('tr'); tr.dataset.key = r.model;
+      MW.cell(tr, r.model); MW.cell(tr, MW.fmt(r.AUPRC, 3), 'num'); MW.cell(tr, MW.fmt(r.precision, 3), 'num'); MW.cell(tr, MW.fmt(r.recall, 3), 'num'); MW.cell(tr, MW.fmt(r.Brier, 3), 'num'); tb.appendChild(tr); }
+  });
+  dash.draw('lead_table', (tb) => {
+    tb.replaceChildren(); if (!MW.status(tb, ['lead'])) return;
+    const rows = [...dash.data('lead').data].sort((a, b) => (b.first_correct_alert_issued ? 1 : 0) - (a.first_correct_alert_issued ? 1 : 0) || +b.peak_cases - +a.peak_cases);
+    for (const r of rows) { const tr = document.createElement('tr'); tr.dataset.key = r.District;
+      MW.cell(tr, r.District); MW.cell(tr, r.onset); MW.cell(tr, r.peak); MW.cell(tr, MW.fmtInt(+r.peak_cases), 'num');
+      MW.cell(tr, r.first_correct_alert_issued || 'No early alert'); MW.cell(tr, r.lead_months_before_peak ? String(+r.lead_months_before_peak) : '—', 'num'); tb.appendChild(tr); }
+  });
+  const statusSel = () => { const s = document.querySelector('#status-select'); return s ? s.value : ''; };
+  document.querySelectorAll('#status-select').forEach((s) => s.addEventListener('change', () => dash.draw('checks_table')));
+  dash.draw('checks_table', (tb) => {
+    tb.replaceChildren(); if (!MW.status(tb, ['checks'])) return;
+    const order = { fail: 0, warn: 1, pass: 2 }; const want = statusSel();
+    const rows = dash.data('checks').data.filter((r) => !want || r.status === want).sort((a, b) => order[a.status] - order[b.status]);
+    for (const r of rows) { const tr = document.createElement('tr'); tr.dataset.key = r.check;
+      MW.cell(tr, r.check); MW.cell(tr, r.nist_function); MW.cell(tr, r.trustworthy_characteristic); MW.cell(tr, r.value, 'num'); MW.cell(tr, r.rule);
+      MW.chip(MW.cell(tr, ''), r.status); MW.cell(tr, r.status === 'pass' ? '' : r.action_if_not_pass); tb.appendChild(tr); }
+  });
+  dash.draw('risk_table', (tb) => {
+    tb.replaceChildren(); if (!MW.status(tb, ['risks'])) return;
+    const order = { high: 0, medium: 1, low: 2 };
+    const rows = [...dash.data('risks').data].sort((a, b) => order[a.rating] - order[b.rating]);
+    for (const r of rows) { const tr = document.createElement('tr'); tr.dataset.key = r.id;
+      MW.cell(tr, r.id); MW.cell(tr, r.risk); MW.cell(tr, r.nist_function);
+      MW.chip(MW.cell(tr, ''), r.rating === 'high' ? 'fail' : r.rating === 'medium' ? 'warn' : 'pass'); tr.lastChild.firstChild.textContent = r.rating;
+      MW.cell(tr, r.evidence_from_this_project); MW.cell(tr, r.mitigation); tb.appendChild(tr); }
+  });
+})();
+</script>
+
+<script>
+// ---------- horizontal bar / interval charts
+(() => {
+  function hbars(el, rows, opts) {
+    const W = el.clientWidth, rowH = 26, H = rows.length * rowH + 30;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const tmp = svg.append('g').attr('class', 'axis'); const widths = rows.map((r) => { const t = tmp.append('text').text(r.label); const w = t.node().getComputedTextLength(); t.remove(); return w; }); tmp.remove();
+    const L = Math.min(W * 0.5, d3.max(widths) + 10), R = 40;
+    const x = d3.scaleLinear().domain(opts.domain).nice().range([L, W - R]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.label)).range([4, H - 24]).padding(0.3);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - 24})`).call(d3.axisBottom(x).ticks(W < 450 ? 3 : 5).tickSize(-(H - 28)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - 24})`).call(d3.axisBottom(x).ticks(W < 450 ? 3 : 5).tickSizeOuter(0)).call(MW.axisText);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${L},0)`).call(d3.axisLeft(y).tickSize(0)).call((g) => g.select('.domain').remove()).call(MW.axisText);
+    for (const ref of opts.refs || []) svg.append('line').attr('x1', x(ref)).attr('x2', x(ref)).attr('y1', 0).attr('y2', H - 24).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    const tp = MW.tip(el);
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (d) => `translate(0,${y(d.label)})`);
+    if (opts.interval) {
+      g.append('line').attr('x1', (d) => x(d.lo)).attr('x2', (d) => x(d.hi)).attr('y1', y.bandwidth() / 2).attr('y2', y.bandwidth() / 2).style('stroke', dash.colors[0]).attr('stroke-width', 2);
+      g.append('circle').attr('cx', (d) => x(d.v)).attr('cy', y.bandwidth() / 2).attr('r', 5).style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    } else {
+      g.append('rect').attr('x', x(opts.domain[0])).attr('height', y.bandwidth()).attr('width', (d) => Math.max(1, x(d.v) - x(opts.domain[0]))).attr('rx', 3).style('fill', (d) => d.color || dash.colors[0]);
+    }
+    g.append('text').attr('class', 'axis').attr('x', (d) => x(opts.interval ? d.hi : d.v) + 4).attr('y', y.bandwidth() / 2).attr('dy', '0.35em')
+      .style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text((d) => d.text);
+    g.append('rect').attr('x', 0).attr('width', W).attr('height', y.bandwidth()).attr('fill', 'transparent')
+      .on('mousemove', (ev, d) => tp.show(ev, d.tip)).on('mouseleave', () => tp.hide());
+  }
+  window.MW.hbars = hbars;
+  dash.draw('irr_chart', (el) => {
+    if (!MW.status(el, ['irr'])) return;
+    const rows = dash.data('irr').data.map((r) => ({ label: r.term.replace(/ \(per.*\)/, ''), v: +r.IRR, lo: +r.lo95, hi: +r.hi95, text: MW.fmt(+r.IRR, 2),
+      tip: [r.term, `IRR ${MW.fmt(+r.IRR, 3)} (95% CI ${MW.fmt(+r.lo95, 3)}–${MW.fmt(+r.hi95, 3)})`, `p = ${MW.fmt(+r.p_value, 3)}`] }));
+    hbars(el, rows, { domain: [d3.min(rows, (d) => d.lo) * 0.98, d3.max(rows, (d) => d.hi) * 1.02], interval: true, refs: [1] });
+  });
+  const names = { ly_l0: 'Cases, latest month', clim: 'District–month climatology', RH2M_l0: 'Humidity, latest', T2M_MIN_l0: 'Min. temp., latest', ly_l1: 'Cases, lag 1',
+    ly_seas: 'Cases, same month last year', rain_sum2: 'Rainfall, last 2 months', d_mean: 'District mean', T2M_MIN_l1: 'Min. temp., lag 1', T2M_MIN_l2: 'Min. temp., lag 2' };
+  dash.draw('imp_chart', (el) => {
+    if (!MW.status(el, ['importance'])) return;
+    const rows = dash.data('importance').data.map((r) => ({ label: names[r.feature] || r.feature, v: +r.mae_increase, text: MW.fmt(+r.mae_increase, 3), tip: [names[r.feature] || r.feature, `log-MAE increase ${MW.fmt(+r.mae_increase, 4)}`] }));
+    hbars(el, rows, { domain: [0, d3.max(rows, (d) => d.v)] });
+  });
+  dash.draw('drift_chart', (el) => {
+    if (!MW.status(el, ['drift'])) return;
+    const rows = dash.data('drift').data.map((r) => ({ label: `${r.feature} · ${r.period === '2022' ? '2022' : '2024–25'}`, v: +r.PSI, text: MW.fmt(+r.PSI, 2),
+      color: +r.PSI >= 0.25 ? 'var(--cds-chart-status-critical)' : dash.colors[0], tip: [`${r.feature}, ${r.period}`, `PSI ${MW.fmt(+r.PSI, 3)} (${r.status})`, `Mean ${MW.fmt(+r.reference_mean, 2)} → ${MW.fmt(+r.new_mean, 2)}`] }));
+    hbars(el, rows, { domain: [0, Math.max(0.3, d3.max(rows, (d) => d.v))], refs: [0.1, 0.25] });
+  });
+  dash.draw('group_chart', (el) => {
+    if (!MW.status(el, ['groups'])) return;
+    const gname = { burden: 'Burden', reporting: 'Reporting', area: 'Area' };
+    const rows = dash.data('groups').data.map((r) => ({ label: `${gname[r.grouping] || r.grouping}: ${r.group}`, v: +r.log_MAE, text: MW.fmt(+r.log_MAE, 2),
+      color: +r.disparity_ratio_log_MAE >= 1.5 ? 'var(--cds-chart-status-critical)' : dash.colors[0],
+      tip: [`${r.group} (${r.districts} districts)`, `log-MAE ${MW.fmt(+r.log_MAE, 3)}`, `${MW.fmt(+r.disparity_ratio_log_MAE, 2)}× the best group`, `Outbreak recall ${r.outbreak_recall === null ? '—' : MW.fmt(+r.outbreak_recall, 2)}`] }));
+    hbars(el, rows, { domain: [0, d3.max(rows, (d) => d.v)] });
+  });
+})();
+</script>
+
+<script>
+// ---------- tile map and future table
+(() => {
+  const SHORT = { 'Shaheed Benazirabad': 'S. Benazirabad', 'Naushero Feroze': 'N. Feroze', 'Tando Allahyar': 'T. Allahyar', 'Tando Muhamad Khan': 'T.M. Khan',
+    'Karachi Central': 'Karachi C.', 'Karachi South': 'Karachi S.' };
+  const fm = d3.utcFormat('%b %Y');
+  const monthKey = (r) => (r.test_period.startsWith('Forecast') ? 'F|' : r.test_period === '2022' ? 'A|' : 'B|') + r.target_month;
+  const rowsFor = (key) => dash.data('forecasts').data.filter((r) => monthKey(r) === key && (r.test_period.startsWith('Forecast') || +r.horizon === 1));
+  const pick = () => dash.params().map_month || 'F|2025-04-01';
+  dash.draw('month_select', (sel) => {
+    const f = dash.data('forecasts');
+    const keys = f.status === 'ok' ? [...new Set(f.data.filter((r) => r.test_period.startsWith('Forecast') || +r.horizon === 1).map(monthKey))].sort() : [];
+    const label = (k) => `${fm(MW.parse(k.slice(2)))} \u00B7 ${k[0] === 'F' ? 'forecast' : k[0] === 'A' ? '2022 test' : '2024\u201325 test'}`;
+    sel.replaceChildren(...['F', 'B', 'A'].flatMap((g) => keys.filter((k) => k[0] === g).map((k) => new Option(label(k), k))));
+    sel.value = pick();
+    sel.onchange = () => dash.setParams({ map_month: sel.value });
+  });
+  const color = d3.scaleSequential(d3.interpolateOrRd).domain([0, 0.6]).clamp(true);
+  dash.draw('map_legend', (el) => {
+    el.replaceChildren();
+    const mk = (txt, style) => { const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'sw'; Object.assign(sw.style, style); s.append(sw, txt); el.appendChild(s); };
+    mk('Outbreak probability:', { display: 'none' });
+    [0, 0.2, 0.4, 0.6].forEach((v) => mk(v === 0.6 ? '0.6+' : String(v), { background: color(v), height: '10px', width: '18px', opacity: 1 }));
+    mk('Alert', { background: 'transparent', border: '2px solid var(--color-fg)', height: '10px', width: '14px' });
+    mk('Observed outbreak', { background: 'var(--color-fg)', height: '7px', width: '7px', borderRadius: '50%' });
+  });
+  dash.draw('tile_map', (el) => {
+    if (!MW.status(el, ['forecasts', 'tiles', 'district_monthly'])) return;
+    const lastRep = d3.rollup(dash.data('district_monthly').data, (v) => d3.max(v, (r) => r.date), (r) => r.district);
+    const tiles = dash.data('tiles').data.map((t) => ({ district: t.district, col: +t.col, row: +t.row }));
+    const byD = new Map(rowsFor(pick()).map((r) => [r.district, r]));
+    const W = el.clientWidth, cols = 6, rows = 8, gap = 3;
+    const cell = Math.min(92, Math.floor((W - gap * cols) / cols));
+    const H = rows * (cell + gap), X0 = Math.max(0, (W - cols * (cell + gap)) / 2);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const tp = MW.tip(el);
+    const fs = cell < 62 ? 9 : 11;
+    const has = (d) => byD.has(d.district);
+    const alertOf = (d) => has(d) && byD.get(d.district).alert === '1';
+    const g = svg.selectAll('g').data(tiles).join('g').attr('transform', (d) => `translate(${X0 + d.col * (cell + gap)},${d.row * (cell + gap)})`);
+    g.append('rect').attr('width', cell).attr('height', cell).attr('rx', 4)
+      .attr('fill', (d) => (has(d) ? color(+byD.get(d.district).p_outbreak) : 'transparent'))
+      .style('stroke', (d) => (alertOf(d) ? 'var(--color-fg)' : 'var(--color-border-line)'))
+      .attr('stroke-width', (d) => (alertOf(d) ? 3 : 1));
+    const ink = (d) => (has(d) ? (d3.hsl(color(+byD.get(d.district).p_outbreak)).l > 0.55 ? '#191919' : '#ffffff') : 'var(--color-fg-muted)');
+    const fit = (n) => (n.length * fs * 0.55 > cell - 4 ? n.slice(0, Math.max(3, Math.floor((cell - 4) / (fs * 0.55)) - 1)) + '\u2026' : n);
+    g.append('text').attr('x', cell / 2).attr('y', cell / 2 - 3).attr('text-anchor', 'middle').style('font-size', fs + 'px').style('fill', ink)
+      .text((d) => fit(SHORT[d.district] || d.district));
+    g.append('text').attr('x', cell / 2).attr('y', cell / 2 + fs + 1).attr('text-anchor', 'middle').style('font-size', fs + 'px').style('font-weight', 600).style('fill', ink)
+      .text((d) => (has(d) ? MW.fmt(+byD.get(d.district).p_outbreak, 2) : 'not reporting'));
+    g.filter((d) => has(d) && byD.get(d.district).outbreak === '1').append('circle').attr('cx', cell - 8).attr('cy', 8).attr('r', 4)
+      .style('fill', 'var(--color-fg)').style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5);
+    g.append('rect').attr('width', cell).attr('height', cell).attr('fill', 'transparent')
+      .on('mousemove', (ev, d) => {
+        const r = byD.get(d.district);
+        tp.show(ev, r ? [d.district, `Outbreak probability ${MW.fmt(+r.p_outbreak, 2)}${r.alert === '1' ? ' \u00B7 alert' : ''}`,
+          `Forecast ${MW.fmtInt(+r.forecast)} cases (95%: ${MW.fmtInt(+r.lo95)}\u2013${MW.fmtInt(+r.hi95)})`,
+          r.observed !== null && r.observed !== '' ? `Observed ${MW.fmtInt(+r.observed)}${r.outbreak === '1' ? ' \u00B7 outbreak' : ''}` : 'Not yet reported']
+          : [d.district, 'No forecast: no report in the month before', lastRep.get(d.district) ? `Last report: ${fm(MW.parse(lastRep.get(d.district)))}` : 'No reports']);
+      })
+      .on('mouseleave', () => tp.hide());
+  });
+  dash.draw('future_table', (tb) => {
+    tb.replaceChildren(); if (!MW.status(tb, ['forecasts'])) return;
+    const rows = dash.data('forecasts').data.filter((r) => r.test_period.startsWith('Forecast')).sort((a, b) => +b.p_outbreak - +a.p_outbreak);
+    for (const r of rows) {
+      const tr = document.createElement('tr'); tr.dataset.key = `${r.district},${r.target_month}`;
+      MW.cell(tr, r.district); MW.cell(tr, fm(MW.parse(r.target_month))); MW.cell(tr, MW.fmtInt(+r.forecast), 'num'); MW.cell(tr, MW.fmtInt(+r.lo95), 'num');
+      MW.cell(tr, MW.fmtInt(+r.hi95), 'num'); MW.cell(tr, MW.fmt(+r.p_outbreak, 3), 'num');
+      const td = MW.cell(tr, '');
+      if (r.alert === '1') { MW.chip(td, 'fail'); td.firstChild.textContent = 'alert'; }
+      tb.appendChild(tr);
+    }
+  });
+})();
+</script>

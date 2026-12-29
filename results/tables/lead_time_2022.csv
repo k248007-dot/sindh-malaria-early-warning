@@ -1,0 +1,24 @@
+District,onset,peak,episode_months,peak_cases,first_correct_alert_issued,lead_months_before_peak,alert_before_onset
+Badin,2022-08,2022-08,1,9275,2022-06,2.0,True
+Dadu,2022-09,2022-09,2,27910,,,False
+Hyderabad,2022-09,2022-09,1,7022,,,False
+Jacobabad,2022-09,2022-09,4,12909,,,False
+Jamshoro,2022-08,2022-09,5,10657,,,False
+Kamber,2022-09,2022-09,2,8726,,,False
+Karachi South,2022-02,2022-02,1,108,,,False
+Kashmore,2022-09,2022-09,3,2462,2022-07,2.0,True
+Khairpur,2022-08,2022-09,5,1358,2022-06,3.0,True
+Larkana,2022-11,2022-12,2,38754,,,False
+Matiari,2022-09,2022-10,4,4653,,,False
+Mirpurkhas,2022-09,2022-09,1,4332,,,False
+Naushero Feroze,2022-09,2022-09,1,5065,,,False
+Sanghar,2022-09,2022-09,1,5212,2022-07,2.0,True
+Shaheed Benazirabad,2022-09,2022-09,1,1520,2022-07,2.0,True
+Shikarpur,2022-09,2022-09,4,3645,,,False
+Sujawal,2022-07,2022-09,4,7136,2022-05,4.0,True
+Sukkur,2022-09,2022-09,1,2335,,,False
+Tando Allahyar,2022-09,2022-09,2,2017,,,False
+Tando Muhamad Khan,2022-12,2022-12,1,585,,,False
+Tharparkar,2022-10,2022-10,1,6195,,,False
+Thatta,2022-08,2022-08,1,8977,2022-06,2.0,True
+Umerkot,2022-09,2022-10,4,14767,,,False

@@ -1,0 +1,27 @@
+District,months,mean_cases,log_MAE,MAE,outbreak_months,outbreak_recall,completeness_2017_2021,burden_group,reporting_group,area_group
+Badin,12,3348.417,0.446,1348.027,2.0,0.0,1.0,high,complete (>=95%),rest of Sindh
+Dadu,12,5068.167,0.53,3091.2,2.0,0.0,1.0,high,complete (>=95%),rest of Sindh
+Ghotki,12,1751.0,0.449,747.977,0.0,,1.0,high,complete (>=95%),rest of Sindh
+Hyderabad,11,3187.0,0.486,1476.532,2.0,0.0,0.983,medium,complete (>=95%),rest of Sindh
+Jacobabad,12,5914.417,0.5,2891.775,4.0,0.0,1.0,high,complete (>=95%),rest of Sindh
+Jamshoro,12,2695.917,0.622,1751.704,5.0,0.0,1.0,medium,complete (>=95%),rest of Sindh
+Kamber,12,2493.0,0.42,1282.536,3.0,0.0,1.0,medium,complete (>=95%),rest of Sindh
+Karachi Central,5,256.4,1.765,235.201,0.0,,0.683,low,incomplete (<95%),Karachi (urban)
+Karachi South,12,43.917,0.751,27.381,3.0,0.333,0.65,low,incomplete (<95%),Karachi (urban)
+Kashmore,4,1442.0,0.711,802.029,3.0,0.667,0.783,low,incomplete (<95%),rest of Sindh
+Khairpur,12,518.0,0.546,278.143,5.0,0.2,1.0,low,complete (>=95%),rest of Sindh
+Larkana,12,6461.333,0.476,3920.316,5.0,0.2,1.0,high,complete (>=95%),rest of Sindh
+Malir,8,266.0,0.645,187.906,0.0,,0.967,low,complete (>=95%),Karachi (urban)
+Matiari,12,1379.833,0.462,722.168,4.0,0.25,1.0,medium,complete (>=95%),rest of Sindh
+Mirpurkhas,12,1589.5,0.506,705.846,1.0,0.0,1.0,medium,complete (>=95%),rest of Sindh
+Naushero Feroze,12,1594.25,0.405,738.044,1.0,0.0,0.967,high,complete (>=95%),rest of Sindh
+Sanghar,12,2633.583,0.218,588.226,3.0,0.0,1.0,high,complete (>=95%),rest of Sindh
+Shaheed Benazirabad,12,629.083,1.1,279.703,1.0,1.0,0.967,low,complete (>=95%),rest of Sindh
+Shikarpur,12,1437.583,0.429,625.648,4.0,0.0,0.983,medium,complete (>=95%),rest of Sindh
+Sujawal,12,2640.5,0.634,1521.583,6.0,0.167,1.0,medium,complete (>=95%),rest of Sindh
+Sukkur,12,590.75,0.624,318.96,1.0,0.0,0.983,low,complete (>=95%),rest of Sindh
+Tando Allahyar,12,621.667,0.376,278.749,2.0,0.0,0.983,low,complete (>=95%),rest of Sindh
+Tando Muhamad Khan,12,776.167,0.402,218.534,1.0,0.0,1.0,low,complete (>=95%),rest of Sindh
+Tharparkar,12,2535.5,0.389,1007.149,2.0,0.0,1.0,medium,complete (>=95%),rest of Sindh
+Thatta,12,3236.333,0.409,1277.417,2.0,0.0,1.0,high,complete (>=95%),rest of Sindh
+Umerkot,12,4987.0,0.484,2436.709,4.0,0.25,1.0,high,complete (>=95%),rest of Sindh

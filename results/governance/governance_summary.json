@@ -1,0 +1,10 @@
+{
+  "release_decision": "human review required",
+  "checks": {
+    "pass": 11,
+    "warn": 9,
+    "fail": 6
+  },
+  "high_risks": 5,
+  "alert_threshold_h1": 0.25
+}

@@ -1,0 +1,6 @@
+term,IRR,lo95,hi95
+"Rainfall, lag 1 (per 100 mm)",1.0754,0.9952,1.162
+"Rainfall, lag 2 (per 100 mm)",1.0655,1.0107,1.1232
+"Min. temperature, lag 1 (per 1 °C)",0.9954,0.9757,1.0156
+"Relative humidity, lag 1 (per 10 %)",1.1291,1.0581,1.2049
+Linear trend (per year),0.9748,0.9132,1.0405

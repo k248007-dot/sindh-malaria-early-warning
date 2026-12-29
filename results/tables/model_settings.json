@@ -1,0 +1,277 @@
+{
+  "hybrid": {
+    "val2020|h1": {
+      "tuned_on": [
+        "val2020",
+        "val2021"
+      ],
+      "tree": "Random forest",
+      "w_lstm": 0.8,
+      "alpha": 0.4,
+      "q80": 0.7215454150909189,
+      "q95": 1.60102765716948
+    },
+    "val2020|h2": {
+      "tuned_on": [
+        "val2020",
+        "val2021"
+      ],
+      "tree": "Random forest",
+      "w_lstm": 0.9,
+      "alpha": 0.4,
+      "q80": 0.809034729479504,
+      "q95": 1.745746306483749
+    },
+    "val2020|h3": {
+      "tuned_on": [
+        "val2020",
+        "val2021"
+      ],
+      "tree": "Random forest",
+      "w_lstm": 0.8,
+      "alpha": 0.2,
+      "q80": 0.8356727633105256,
+      "q95": 1.9038127402838958
+    },
+    "val2021|h1": {
+      "tuned_on": [
+        "val2020",
+        "val2021"
+      ],
+      "tree": "Random forest",
+      "w_lstm": 0.8,
+      "alpha": 0.4,
+      "q80": 0.7215454150909189,
+      "q95": 1.60102765716948
+    },
+    "val2021|h2": {
+      "tuned_on": [
+        "val2020",
+        "val2021"
+      ],
+      "tree": "Random forest",
+      "w_lstm": 0.9,
+      "alpha": 0.4,
+      "q80": 0.809034729479504,
+      "q95": 1.745746306483749
+    },
+    "val2021|h3": {
+      "tuned_on": [
+        "val2020",
+        "val2021"
+      ],
+      "tree": "Random forest",
+      "w_lstm": 0.8,
+      "alpha": 0.2,
+      "q80": 0.8356727633105256,
+      "q95": 1.9038127402838958
+    },
+    "test2022|h1": {
+      "tuned_on": [
+        "val2020",
+        "val2021"
+      ],
+      "tree": "Random forest",
+      "w_lstm": 0.8,
+      "alpha": 0.4,
+      "q80": 0.7215454150909189,
+      "q95": 1.60102765716948
+    },
+    "test2022|h2": {
+      "tuned_on": [
+        "val2020",
+        "val2021"
+      ],
+      "tree": "Random forest",
+      "w_lstm": 0.9,
+      "alpha": 0.4,
+      "q80": 0.809034729479504,
+      "q95": 1.745746306483749
+    },
+    "test2022|h3": {
+      "tuned_on": [
+        "val2020",
+        "val2021"
+      ],
+      "tree": "Random forest",
+      "w_lstm": 0.8,
+      "alpha": 0.2,
+      "q80": 0.8356727633105256,
+      "q95": 1.9038127402838958
+    },
+    "test2024|h1": {
+      "tuned_on": [
+        "val2021",
+        "test2022"
+      ],
+      "tree": "Random forest",
+      "w_lstm": 0.6000000000000001,
+      "alpha": 1.0,
+      "q80": 0.7331093055099522,
+      "q95": 1.4051505733618361
+    },
+    "test2024|h2": {
+      "tuned_on": [
+        "val2021",
+        "test2022"
+      ],
+      "tree": "Gradient boosting",
+      "w_lstm": 0.8,
+      "alpha": 0.9,
+      "q80": 0.8351575523800321,
+      "q95": 1.5056647841548285
+    },
+    "test2024|h3": {
+      "tuned_on": [
+        "val2021",
+        "test2022"
+      ],
+      "tree": "Random forest",
+      "w_lstm": 0.8,
+      "alpha": 0.8,
+      "q80": 0.87517769659331,
+      "q95": 1.5627261473634935
+    },
+    "future|h1": {
+      "tuned_on": [
+        "test2022",
+        "test2024"
+      ],
+      "tree": "Gradient boosting",
+      "w_lstm": 0.1,
+      "alpha": 1.0,
+      "q80": 0.7539592524153118,
+      "q95": 1.370547014549902
+    },
+    "future|h2": {
+      "tuned_on": [
+        "test2022",
+        "test2024"
+      ],
+      "tree": "Gradient boosting",
+      "w_lstm": 0.9,
+      "alpha": 1.0,
+      "q80": 0.9606328455819231,
+      "q95": 1.5235101873601788
+    },
+    "future|h3": {
+      "tuned_on": [
+        "test2022",
+        "test2024"
+      ],
+      "tree": "Gradient boosting",
+      "w_lstm": 0.6000000000000001,
+      "alpha": 1.0,
+      "q80": 1.0632463602793472,
+      "q95": 1.7267441524485805
+    }
+  },
+  "alert_thresholds": {
+    "val2020|Seasonal naive|h1": 0.44999999999999996,
+    "val2020|Gradient boosting|h1": 0.44999999999999996,
+    "val2020|LSTM|h1": 0.44999999999999996,
+    "val2020|Hybrid|h1": 0.44999999999999996,
+    "val2020|BN|h1": 0.15,
+    "val2020|Hybrid+BN|h1": 0.25,
+    "val2020|Seasonal naive|h2": 0.44999999999999996,
+    "val2020|Gradient boosting|h2": 0.44999999999999996,
+    "val2020|LSTM|h2": 0.44999999999999996,
+    "val2020|Hybrid|h2": 0.44999999999999996,
+    "val2020|BN|h2": 0.05,
+    "val2020|Hybrid+BN|h2": 0.2,
+    "val2020|Seasonal naive|h3": 0.44999999999999996,
+    "val2020|Gradient boosting|h3": 0.44999999999999996,
+    "val2020|LSTM|h3": 0.35,
+    "val2020|Hybrid|h3": 0.39999999999999997,
+    "val2020|BN|h3": 0.2,
+    "val2020|Hybrid+BN|h3": 0.3,
+    "val2021|Seasonal naive|h1": 0.44999999999999996,
+    "val2021|Gradient boosting|h1": 0.44999999999999996,
+    "val2021|LSTM|h1": 0.44999999999999996,
+    "val2021|Hybrid|h1": 0.44999999999999996,
+    "val2021|BN|h1": 0.15,
+    "val2021|Hybrid+BN|h1": 0.25,
+    "val2021|Seasonal naive|h2": 0.44999999999999996,
+    "val2021|Gradient boosting|h2": 0.44999999999999996,
+    "val2021|LSTM|h2": 0.44999999999999996,
+    "val2021|Hybrid|h2": 0.44999999999999996,
+    "val2021|BN|h2": 0.05,
+    "val2021|Hybrid+BN|h2": 0.2,
+    "val2021|Seasonal naive|h3": 0.44999999999999996,
+    "val2021|Gradient boosting|h3": 0.44999999999999996,
+    "val2021|LSTM|h3": 0.35,
+    "val2021|Hybrid|h3": 0.39999999999999997,
+    "val2021|BN|h3": 0.2,
+    "val2021|Hybrid+BN|h3": 0.3,
+    "test2022|Seasonal naive|h1": 0.44999999999999996,
+    "test2022|Gradient boosting|h1": 0.44999999999999996,
+    "test2022|LSTM|h1": 0.44999999999999996,
+    "test2022|Hybrid|h1": 0.44999999999999996,
+    "test2022|BN|h1": 0.15,
+    "test2022|Hybrid+BN|h1": 0.25,
+    "test2022|Seasonal naive|h2": 0.44999999999999996,
+    "test2022|Gradient boosting|h2": 0.44999999999999996,
+    "test2022|LSTM|h2": 0.44999999999999996,
+    "test2022|Hybrid|h2": 0.44999999999999996,
+    "test2022|BN|h2": 0.05,
+    "test2022|Hybrid+BN|h2": 0.2,
+    "test2022|Seasonal naive|h3": 0.44999999999999996,
+    "test2022|Gradient boosting|h3": 0.44999999999999996,
+    "test2022|LSTM|h3": 0.35,
+    "test2022|Hybrid|h3": 0.39999999999999997,
+    "test2022|BN|h3": 0.2,
+    "test2022|Hybrid+BN|h3": 0.3,
+    "test2024|Seasonal naive|h1": 0.25,
+    "test2024|Gradient boosting|h1": 0.3,
+    "test2024|LSTM|h1": 0.25,
+    "test2024|Hybrid|h1": 0.25,
+    "test2024|BN|h1": 0.1,
+    "test2024|Hybrid+BN|h1": 0.25,
+    "test2024|Seasonal naive|h2": 0.25,
+    "test2024|Gradient boosting|h2": 0.25,
+    "test2024|LSTM|h2": 0.25,
+    "test2024|Hybrid|h2": 0.25,
+    "test2024|BN|h2": 0.15,
+    "test2024|Hybrid+BN|h2": 0.2,
+    "test2024|Seasonal naive|h3": 0.25,
+    "test2024|Gradient boosting|h3": 0.2,
+    "test2024|LSTM|h3": 0.2,
+    "test2024|Hybrid|h3": 0.2,
+    "test2024|BN|h3": 0.1,
+    "test2024|Hybrid+BN|h3": 0.15,
+    "future|Seasonal naive|h1": 0.2,
+    "future|Gradient boosting|h1": 0.3,
+    "future|LSTM|h1": 0.2,
+    "future|Hybrid|h1": 0.25,
+    "future|BN|h1": 0.05,
+    "future|Hybrid+BN|h1": 0.25,
+    "future|Seasonal naive|h2": 0.2,
+    "future|Gradient boosting|h2": 0.2,
+    "future|LSTM|h2": 0.2,
+    "future|Hybrid|h2": 0.2,
+    "future|BN|h2": 0.15,
+    "future|Hybrid+BN|h2": 0.2,
+    "future|Seasonal naive|h3": 0.15,
+    "future|Gradient boosting|h3": 0.25,
+    "future|LSTM|h3": 0.2,
+    "future|Hybrid|h3": 0.2,
+    "future|BN|h3": 0.1,
+    "future|Hybrid+BN|h3": 0.2
+  },
+  "bn": {
+    "base_rate": 0.058,
+    "season=winter": 0.071,
+    "season=pre-monsoon": 0.053,
+    "season=monsoon": 0.058,
+    "season=post-monsoon": 0.058,
+    "prev=low": 0.026,
+    "prev=mid": 0.055,
+    "prev=high": 0.099,
+    "rain=<10mm": 0.054,
+    "rain=10-100mm": 0.064,
+    "rain=>100mm": 0.063,
+    "humidity=low": 0.071,
+    "humidity=mid": 0.053,
+    "humidity=high": 0.06
+  }
+}

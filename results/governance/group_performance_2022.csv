@@ -1,0 +1,8 @@
+grouping,group,districts,months,log_MAE,outbreak_months,outbreak_recall,disparity_ratio_log_MAE
+burden,high,9,108,0.435,23,0.087,1.0
+burden,low,9,89,0.701,16,0.312,1.611
+burden,medium,8,95,0.494,27,0.074,1.134
+reporting,complete (>=95%),23,271,0.501,60,0.1,1.0
+reporting,incomplete (<95%),3,21,0.985,6,0.5,1.968
+area,Karachi (urban),3,25,0.92,3,0.333,1.842
+area,rest of Sindh,23,267,0.499,63,0.127,1.0

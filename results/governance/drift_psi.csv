@@ -1,0 +1,9 @@
+period,feature,PSI,status,reference_mean,new_mean
+2022,Log suspected cases,0.177,moderate shift,6.697,6.973
+2022,Log rainfall,0.286,major shift,1.808,1.86
+2022,Relative humidity,0.418,major shift,42.181,53.847
+2022,Min. temperature,0.841,major shift,17.731,17.514
+Jul 2024-Mar 2025,Log suspected cases,1.102,major shift,6.766,7.774
+Jul 2024-Mar 2025,Log rainfall,0.159,moderate shift,1.71,1.617
+Jul 2024-Mar 2025,Relative humidity,0.215,moderate shift,42.122,44.664
+Jul 2024-Mar 2025,Min. temperature,0.273,major shift,15.869,16.602
